@@ -1,0 +1,37 @@
+#include "webrenderer.hpp"
+#include "stdio.h"
+#include <stdexcept>
+#include <fstream>
+#include <sstream>
+#include "dependencies.hpp"
+
+#define ERR(n)  {fprintf(stderr, "\033[31mERROR\033[0m: %s\n", n); return 1;}
+
+string readFile(const std::string& path)
+{
+	ifstream file(path);
+	if (!file.is_open())
+		throw runtime_error("Failed to open file: " + path);
+
+	stringstream buffer;
+	buffer << file.rdbuf();
+
+	return buffer.str();
+}
+
+int main(int argc, char **argv)
+{
+	if (argc != 2)
+		ERR("Usage: webrenderer file.html");
+
+	const char *file_path = argv[1];
+	printf("Rendering %s\n", file_path);
+	WebRenderer renderer;
+	Rect canva;
+	canva.width.value = 800;
+	canva.height.value = 600;
+
+	renderer.load(readFile(file_path).c_str(), canva);
+
+	return 0;
+}
