@@ -1,13 +1,19 @@
-#include "webrenderer.hpp"
-#include <cctype>
-#include <cstdio>
-#include <cstring>
-#include <map>
-#include <memory>
-#include <string>
-#include <vector>
+#include "../webrenderer.hpp"
 
-using namespace std;
+#ifdef STANDALONE_TEST
+	#include <cctype>
+	#include <cstdio>
+	#include <cstring>
+	#include <map>
+	#include <memory>
+	#include <string>
+	#include <vector>
+	using namespace std;
+#else
+	#include "types.h"
+	#include "string.hpp"
+	#include "runtime/vector.hpp"
+#endif
 
 // elements.cpp
 bool	is_self_closing_element(const char *name);
@@ -61,7 +67,7 @@ struct ParserState
 	const char					*text;
 	size_t						i;
 	vector<shared_ptr<DOMNode>> stack;
-	shared_ptr<Document>		document;
+	shared_ptr<DomDocument>		document;
 	string						error;
 };
 
@@ -216,7 +222,7 @@ static void parse_element(ParserState &state)
 
 shared_ptr<DOMNode> parse_html(const char *text)
 {
-	ParserState state{text, 0, {}, make_shared<Document>(), ""};
+	ParserState state{text, 0, {}, make_shared<DomDocument>(), ""};
 	auto root = make_shared<HtmlHtmlElement>();
 	state.document->documentElement = root;
 	state.stack.push_back(state.document);

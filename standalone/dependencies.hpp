@@ -1,5 +1,6 @@
 #pragma once
 
+#ifdef STANDALONE_TEST
 #include <string>
 using namespace std;
 
@@ -60,3 +61,5 @@ public:
 
 	void	draw(void);
 };
+
+#endif

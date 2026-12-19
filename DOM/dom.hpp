@@ -1,17 +1,23 @@
 #pragma once
 
-#pragma once
-#include <memory>
-#include <vector>
-#include <string>
-#include <map>
-#include <algorithm>
-#include <functional>
+#ifdef STANDALONE_TEST
+	#include <memory>
+	#include <vector>
+	#include <string>
+	#include <map>
+	#include <algorithm>
+	#include <functional>
 
-using namespace std;
+	using namespace std;
+#else
+	#include "types.h"
+	#include "string.hpp"
+	#include "runtime/vector.hpp"
+	#include "runtime/functional.hpp"
+#endif
 
 class DOMNode;
-class Document;
+class DomDocument;
 
 using DOMNodePtr = shared_ptr<DOMNode>;
 
@@ -20,10 +26,10 @@ class DOMNode : public enable_shared_from_this<DOMNode> {
 public:
 	using AttributeMap = map<string, string>;
 
-	weak_ptr<DOMNode>			parent;
-	vector<DOMNodePtr>			children;
-	string						namespaceURI;
-	Document*						ownerDocument = nullptr;
+	weak_ptr<DOMNode>				parent;
+	vector<DOMNodePtr>				children;
+	string							namespaceURI;
+	DomDocument*					ownerDocument = nullptr;
 
 	virtual							string nodeType() const = 0;
 	virtual							~DOMNode() = default;
@@ -36,22 +42,22 @@ public:
 
 	// query helpers
 	virtual DOMNodePtr				getElementById(const string& id) const;
-	virtual vector<DOMNodePtr>	getElementsByTagName(const string& tag) const;
-	virtual vector<DOMNodePtr>	getElementsByClassName(const string& className) const;
+	virtual vector<DOMNodePtr>		getElementsByTagName(const string& tag) const;
+	virtual vector<DOMNodePtr>		getElementsByClassName(const string& className) const;
 };
 
-class Window {
+class DomWindow {
 public:
-	unique_ptr<Document>				document;
-	Window();
-	~Window();
+	unique_ptr<DomDocument>				document;
+	DomWindow();
+	~DomWindow();
 };
 
-class Document : public DOMNode {
+class DomDocument : public DOMNode {
 public:
 	shared_ptr<class DocumentTypeNode>	doctype;
 	shared_ptr<class ElementNode>		documentElement; // <html>
-	Document();
+	DomDocument();
 	string nodeType() const override { return "Document"; }
 };
 
@@ -193,7 +199,7 @@ inline DOMNodePtr DOMNode::getElementById(const string& id) const
 		if (found)
 			return found;
 	}
-	return nullptr;
+	return (DOMNodePtr)nullptr;
 }
 
 inline vector<DOMNodePtr> DOMNode::getElementsByTagName(const string& tag) const
@@ -271,6 +277,6 @@ inline CommentNode::CommentNode(const string& c) : comment(c) {}
 inline ProcessingInstructionNode::ProcessingInstructionNode(const string& t, const string& d) : target(t), data(d) {}
 
 // Window and Document constructors
-inline Window::Window() : document(make_unique<Document>()) {}
-inline Window::~Window() = default;
-inline Document::Document() {}
+inline DomWindow::DomWindow() : document(make_unique<DomDocument>()) {}
+inline DomWindow::~DomWindow() = default;
+inline DomDocument::DomDocument() {}

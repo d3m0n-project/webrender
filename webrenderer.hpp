@@ -16,9 +16,8 @@
 #endif
 
 
-// Forward declarations for parser and display
-std::shared_ptr<DOMNode> parse_html(const char* text);
-void display_dom_tree(const std::shared_ptr<DOMNode>& node, int depth = 0);
+shared_ptr<DOMNode>		parse_html(const char* text);
+void					display_dom_tree(const shared_ptr<DOMNode>& node, int depth = 0);
 
 class WebRenderer
 {

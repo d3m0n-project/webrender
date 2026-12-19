@@ -1,3 +1,5 @@
+#ifdef STANDALONE_TEST
+
 #include "webrenderer.hpp"
 #include "stdio.h"
 #include <stdexcept>
@@ -35,3 +37,6 @@ int main(int argc, char **argv)
 
 	return 0;
 }
+
+
+#endif

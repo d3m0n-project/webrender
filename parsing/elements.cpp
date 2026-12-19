@@ -1,4 +1,8 @@
-#include <strings.h>
+#ifdef STANDALONE_TEST
+	#include <strings.h>
+#else
+	#include "stdlib.h"
+#endif
 
 
 bool is_self_closing_element(const char *name)
