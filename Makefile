@@ -1,4 +1,4 @@
-NAME				= webrenderer
+NAME				= webrender
 CPP_FILES			= $(shell find . -type f -name "*.cpp")
 OBJ_DIR				= obj
 O_FILES				= $(CPP_FILES:%.cpp=$(OBJ_DIR)/%.o)

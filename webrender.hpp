@@ -1,6 +1,7 @@
 #pragma once
 
-#include "DOM/dom.hpp"
+#include "dom.hpp"
+#include <memory>
 
 #ifdef STANDALONE_TEST
     #include <string>
@@ -19,12 +20,16 @@
 shared_ptr<DOMNode>		parse_html(const char* text);
 void					display_dom_tree(const shared_ptr<DOMNode>& node, int depth = 0);
 
-class WebRenderer
+class WebRender
 {
 private:
-public:
-	WebRenderer();
-	~WebRenderer();
+	shared_ptr<DOMNode>		dom;
 
-	int	load(const char *text, Rect &target);
+	void	_render(const shared_ptr<DOMNode> &node, int depth, Rect &target);
+public:
+	WebRender();
+	~WebRender();
+
+	int		load(const char *text, Rect &target);
+	void	render(Rect &target);
 };

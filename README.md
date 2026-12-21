@@ -5,6 +5,7 @@ Simple Web rendering engine for d3m0n os
 - [x] Basic HTML parsing and building into DOM tree
 - [x] Basic HTML syntax matching & error report
 - [x] Autoclosing tags like `area`, `base`, `br`, `col`, `embed`, `hr`, `img`, `input`, `link`, `meta`, `source`, `track`, `wbr` and `param`
+- [ ] Custom surface & direct framebuffer writes
 
 ## Installation
 ### d3m0n os
@@ -19,7 +20,7 @@ make
 ```
 Usage:
 ```bash
-./webrenderer file.html
+./webrender file.html
 ```
 
 

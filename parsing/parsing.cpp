@@ -1,4 +1,4 @@
-#include "../webrenderer.hpp"
+#include "../webrender.hpp"
 
 #ifdef STANDALONE_TEST
 	#include <cctype>

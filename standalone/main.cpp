@@ -1,6 +1,6 @@
 #ifdef STANDALONE_TEST
 
-#include "webrenderer.hpp"
+#include "webrender.hpp"
 #include "stdio.h"
 #include <stdexcept>
 #include <fstream>
@@ -24,16 +24,18 @@ string readFile(const std::string& path)
 int main(int argc, char **argv)
 {
 	if (argc != 2)
-		ERR("Usage: webrenderer file.html");
+		ERR("Usage: webrender file.html");
 
 	const char *file_path = argv[1];
 	printf("Rendering %s\n", file_path);
-	WebRenderer renderer;
+	WebRender renderer;
 	Rect canva;
 	canva.width.value = 800;
 	canva.height.value = 600;
 
 	renderer.load(readFile(file_path).c_str(), canva);
+
+	renderer.render(canva);
 
 	return 0;
 }

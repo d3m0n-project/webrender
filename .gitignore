@@ -1,4 +1,4 @@
 *.o
 a.out
-webrenderer
+webrender
 obj/
