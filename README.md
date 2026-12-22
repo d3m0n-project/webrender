@@ -27,6 +27,7 @@ Usage:
 ## Research
 - [whatwg.org html semantics docs](https://html.spec.whatwg.org/multipage/semantics.html)
 - [whatwg.org dom documentation](https://html.spec.whatwg.org/multipage/dom.html)
+- [Mozillia Developers](https://developer.mozilla.org/fr/docs/Web/HTML/)
 
 ## License
 This project is released under MIT license, feel free to use this code

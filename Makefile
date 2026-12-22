@@ -4,7 +4,8 @@ OBJ_DIR				= obj
 O_FILES				= $(CPP_FILES:%.cpp=$(OBJ_DIR)/%.o)
 DEBUG				= 1
 CPP_FLAGS			= -Wall -Werror -Wextra -I. -DDEBUG=$(DEBUG) -DSTANDALONE_TEST
-LD_FLAGS			= -lOpenCL
+CPP_FLAGS			+= $(shell pkg-config --cflags sdl2)
+LD_FLAGS			= -lOpenCL $(shell pkg-config --libs sdl2)
 
 all: $(NAME)
 

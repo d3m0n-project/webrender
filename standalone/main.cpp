@@ -28,14 +28,15 @@ int main(int argc, char **argv)
 
 	const char *file_path = argv[1];
 	printf("Rendering %s\n", file_path);
-	WebRender renderer;
 	Rect canva;
 	canva.width.value = 800;
 	canva.height.value = 600;
-
-	renderer.load(readFile(file_path).c_str(), canva);
-
-	renderer.render(canva);
+	WebRender renderer(&canva);
+	if (renderer.load(readFile(file_path).c_str()))
+		return 1;
+	renderer.render();
+	while (renderer.process_events())
+		SDL_Delay(16);
 
 	return 0;
 }

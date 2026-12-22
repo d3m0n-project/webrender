@@ -1,7 +1,9 @@
 #pragma once
 
-#include "app/controls/Rect.hpp"
 #include "dom.hpp"
+#ifdef STANDALONE_TEST
+#include "standalone/display.hpp"
+#endif
 #include <memory>
 
 #ifdef STANDALONE_TEST
@@ -12,6 +14,9 @@
     #include "string.hpp"
     #include "app.hpp"
 #endif
+
+void render_div(Display &display, const shared_ptr<DOMNode> &parent, const ElementNode &element, Rect &target);
+bool handle_general_attributes(const ElementNode &element);
 
 #ifndef DEBUG
 #define DEBUG   0
@@ -26,6 +31,9 @@ class WebRender
 private:
 	shared_ptr<DOMNode>		dom;
 	Rect					*target;
+#ifdef STANDALONE_TEST
+	Display					display;
+#endif
 
 	void	_render(const shared_ptr<DOMNode> &parent, const shared_ptr<DOMNode> &node, int depth, Rect &target);
 public:
@@ -34,4 +42,7 @@ public:
 
 	int		load(const char *text);
 	void	render(void);
+#ifdef STANDALONE_TEST
+	bool	process_events() { return this->display.process_events(); }
+#endif
 };

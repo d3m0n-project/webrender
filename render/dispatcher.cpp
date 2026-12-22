@@ -1,59 +1,32 @@
-#include "dom.hpp"
+#include "stdlib.h"
 #include "webrender.hpp"
+#include "helpers.hpp"
 
-void	WebRender::render(Rect &target)
+void WebRender::render(void)
 {
-	this->_render(, this->dom, 0, target);
+	if (this->dom && this->target)
+		this->_render(nullptr, this->dom, 0, *this->target);
+
+	this->display.present();
 }
 
-extern void	dispatch_element(const ElementNode &node);
-
-void	WebRender::_render(const shared_ptr<DOMNode> &parent, const shared_ptr<DOMNode> &node, int depth)
+void WebRender::_render(const shared_ptr<DOMNode> &parent, const shared_ptr<DOMNode> &node, int depth, Rect &target)
 {
-	(void)target;
 	if (!node)
 		return;
 
-	string type = node->nodeType();
-	if (type == "Element")
+	if (auto elem = dynamic_pointer_cast<ElementNode>(node))
 	{
-		auto elem = dynamic_pointer_cast<ElementNode>(node);
-		printf("<%s", elem->tagName.c_str());
-		for (const auto &[k, v] : elem->attributes)
-			printf(" %s=\"%s\"", k.c_str(), v.c_str());
+		if (!handle_general_attributes(*elem))
+			return;
+		const char *elem_name = elem->tagName.c_str();
+		if (!strcasecmp(elem_name, "div"))
+			render_div(this->display, parent, *elem, target);
 
-		dispatch_element(elem);
-
-		printf(">\n");
 		for (const auto &child : node->children)
 			this->_render(node, child, depth + 1, target);
-		printf("</%s>\n", elem->tagName.c_str());
+		return;
 	}
-	else if (type == "Text")
-	{
-		auto txt = dynamic_pointer_cast<TextNode>(node);
-		printf("\"%s\"\n", txt->text.c_str());
-	}
-	else if (type == "Comment")
-	{
-		auto cmt = dynamic_pointer_cast<CommentNode>(node);
-		printf("<!-- %s -->\n", cmt->comment.c_str());
-	}
-	else if (type == "DocumentType")
-	{
-		auto dt = dynamic_pointer_cast<DocumentTypeNode>(node);
-		printf("<!DOCTYPE %s>\n", dt->name.c_str());
-	}
-	else if (type == "Document")
-	{
-		printf("[Document]\n");
-		for (const auto &child : node->children)
-			this->_render(node, child, depth + 1, target);
-	}
-	else
-	{
-		printf("[%s]\n", type.c_str());
-		for (const auto &child : node->children)
-			this->_render(node, child, depth + 1, target);
-	}
+	for (const auto &child : node->children)
+		this->_render(node, child, depth + 1, target);
 }

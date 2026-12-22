@@ -76,11 +76,11 @@ public:
 
 class ElementNode : public DOMNode {
 public:
-	string			tagName;
+	string				tagName;
 	AttributeMap		attributes;
 	ElementNode(const string& tag, const string& ns = "http://www.w3.org/1999/xhtml");
-	string			nodeType() const override { return "Element"; }
-	string			getAttribute(const string& name) const;
+	string				nodeType() const override { return "Element"; }
+	string				getAttribute(const string& name) const;
 	void				setAttribute(const string& name, const string& value);
 	bool				hasAttribute(const string& name) const;
 };
