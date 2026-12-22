@@ -3,10 +3,12 @@
 
 void	WebRender::render(Rect &target)
 {
-	this->_render(this->dom, 0, target);
+	this->_render(, this->dom, 0, target);
 }
 
-void	WebRender::_render(const shared_ptr<DOMNode> &node, int depth, Rect &target)
+extern void	dispatch_element(const ElementNode &node);
+
+void	WebRender::_render(const shared_ptr<DOMNode> &parent, const shared_ptr<DOMNode> &node, int depth)
 {
 	(void)target;
 	if (!node)
@@ -20,9 +22,11 @@ void	WebRender::_render(const shared_ptr<DOMNode> &node, int depth, Rect &target
 		for (const auto &[k, v] : elem->attributes)
 			printf(" %s=\"%s\"", k.c_str(), v.c_str());
 
+		dispatch_element(elem);
+
 		printf(">\n");
 		for (const auto &child : node->children)
-			this->_render(child, depth + 1, target);
+			this->_render(node, child, depth + 1, target);
 		printf("</%s>\n", elem->tagName.c_str());
 	}
 	else if (type == "Text")
@@ -44,12 +48,12 @@ void	WebRender::_render(const shared_ptr<DOMNode> &node, int depth, Rect &target
 	{
 		printf("[Document]\n");
 		for (const auto &child : node->children)
-			this->_render(child, depth + 1, target);
+			this->_render(node, child, depth + 1, target);
 	}
 	else
 	{
 		printf("[%s]\n", type.c_str());
 		for (const auto &child : node->children)
-			this->_render(child, depth + 1, target);
+			this->_render(node, child, depth + 1, target);
 	}
 }

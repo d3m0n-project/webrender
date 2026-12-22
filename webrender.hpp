@@ -1,5 +1,6 @@
 #pragma once
 
+#include "app/controls/Rect.hpp"
 #include "dom.hpp"
 #include <memory>
 
@@ -24,12 +25,13 @@ class WebRender
 {
 private:
 	shared_ptr<DOMNode>		dom;
+	Rect					*target;
 
-	void	_render(const shared_ptr<DOMNode> &node, int depth, Rect &target);
+	void	_render(const shared_ptr<DOMNode> &parent, const shared_ptr<DOMNode> &node, int depth, Rect &target);
 public:
-	WebRender();
+	WebRender(Rect *target);
 	~WebRender();
 
-	int		load(const char *text, Rect &target);
-	void	render(Rect &target);
+	int		load(const char *text);
+	void	render(void);
 };
