@@ -1,7 +1,13 @@
 #include "webrender.hpp"
 #include "helpers.hpp"
-#include <algorithm>
-#include <cctype>
+
+#ifdef STANDALONE_TEST
+	#include <algorithm>
+	#include <cctype>
+#else
+	#include "runtime/functional.hpp"
+	#include "types.h"
+#endif
 
 static bool has_attribute(const ElementNode &element, const char *name)
 {
