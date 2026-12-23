@@ -2,7 +2,7 @@
 
 Creates an interactive button.
 
-**Implemented:** [ ]
+**Implemented:** [x]
 
 ## Example
 
@@ -26,6 +26,18 @@ Attributes documented specifically for this element on MDN. General attributes a
 | [ ] | `name` | Form field name. |
 | [ ] | `type` | Button behavior: submit, reset, or button. |
 | [ ] | `value` | Submitted value. |
+
+## Renderer-supported attributes
+
+| Handled | Attribute | Description |
+|---|---|---|
+| [x] | `x` | Horizontal position; accepts numbers, px, %, vw, and vh. |
+| [x] | `y` | Vertical position; accepts numbers, px, %, vw, and vh. |
+| [x] | `font-size` | Text size in px or numeric units; fractional sizes are supported. |
+| [x] | `width` | Button width; accepts numbers, px, %, vw, and vh. |
+| [x] | `height` | Button height; accepts numbers, px, %, vw, and vh. |
+| [x] | `color` | Text color; supports #rgb and #rrggbb. |
+| [x] | `background-color` | Button fill color; supports #rgb and #rrggbb. |
 
 ## MDN
 

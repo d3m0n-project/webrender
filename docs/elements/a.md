@@ -2,7 +2,7 @@
 
 Creates a hyperlink.
 
-**Implemented:** [ ]
+**Implemented:** [x]
 
 ## Example
 
@@ -28,6 +28,15 @@ Attributes documented specifically for this element on MDN. General attributes a
 | [ ] | `rel` | Rel. |
 | [ ] | `shape` | Legacy image-map shape. |
 | [ ] | `target` | Target. |
+
+## Renderer-supported attributes
+
+| Handled | Attribute | Description |
+|---|---|---|
+| [x] | `x` | Horizontal position; accepts numbers, px, %, vw, and vh. |
+| [x] | `y` | Vertical position; accepts numbers, px, %, vw, and vh. |
+| [x] | `font-size` | Text size in px or numeric units; fractional sizes are supported. |
+| [x] | `color` | Link text color; supports #rgb and #rrggbb. |
 
 ## MDN
 

@@ -2,6 +2,8 @@
 
 #include <cmath>
 #include <cstdlib>
+#include <algorithm>
+#include <cctype>
 #include <string>
 
 enum class ElementSizeUnit { Pixels, Percent, ViewportWidth, ViewportHeight, Invalid };
@@ -28,8 +30,16 @@ struct ElementSize
 inline ElementSize parse_element_size(const std::string &input)
 {
 	char *end = nullptr;
-	double amount = std::strtod(input.c_str(), &end);
-	if (end == input.c_str() || !std::isfinite(amount))
+	std::string normalized = input;
+	while (!normalized.empty() && std::isspace(static_cast<unsigned char>(normalized.front())))
+		normalized.erase(normalized.begin());
+
+	while (!normalized.empty() && std::isspace(static_cast<unsigned char>(normalized.back())))
+		normalized.pop_back();
+
+	std::transform(normalized.begin(), normalized.end(), normalized.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+	double amount = std::strtod(normalized.c_str(), &end);
+	if (end == normalized.c_str() || !std::isfinite(amount))
 		return ElementSize();
 
 	std::string suffix(end);

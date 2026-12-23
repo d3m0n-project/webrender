@@ -2,7 +2,7 @@
 
 Generic flow-content container.
 
-**Implemented:** [ ]
+**Implemented:** [x]
 
 ## Example
 
@@ -17,6 +17,16 @@ Attributes documented specifically for this element on MDN. General attributes a
 | Implemented | Attribute | Description |
 |---|---|---|
 | — | No element-specific attributes are listed on MDN. | — |
+
+## Renderer-supported attributes
+
+| Handled | Attribute | Description |
+|---|---|---|
+| [x] | `x` | Horizontal position; accepts numbers, px, %, vw, and vh. |
+| [x] | `y` | Vertical position; accepts numbers, px, %, vw, and vh. |
+| [x] | `width` | Width; accepts numbers, px, %, vw, and vh. |
+| [x] | `height` | Height; accepts numbers, px, %, vw, and vh. |
+| [x] | `color` | Fill color; supports #rgb and #rrggbb. |
 
 ## MDN
 

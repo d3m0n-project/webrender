@@ -1,8 +1,12 @@
 # HTML elements
 
-One file per element in the [MDN HTML elements reference](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements).
+Here is the complete list of elements supported by this project. For each element, you can view its list of attributes as well as its status within the project.
 
-- [ ] [`<a>`](elements/a.md)
+One file per element in the [HTML elements reference](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements).
+
+General Attributes (apply to all of these elements): [general attributes & event list](./general-attributes.md)
+
+- [x] [`<a>`](elements/a.md)
 - [ ] [`<abbr>`](elements/abbr.md)
 - [ ] [`<acronym>`](elements/acronym.md)
 - [ ] [`<address>`](elements/address.md)
@@ -18,7 +22,7 @@ One file per element in the [MDN HTML elements reference](https://developer.mozi
 - [ ] [`<blockquote>`](elements/blockquote.md)
 - [ ] [`<body>`](elements/body.md)
 - [ ] [`<br>`](elements/br.md)
-- [ ] [`<button>`](elements/button.md)
+- [x] [`<button>`](elements/button.md)
 - [ ] [`<canvas>`](elements/canvas.md)
 - [ ] [`<caption>`](elements/caption.md)
 - [ ] [`<center>`](elements/center.md)
@@ -34,7 +38,7 @@ One file per element in the [MDN HTML elements reference](https://developer.mozi
 - [ ] [`<dfn>`](elements/dfn.md)
 - [ ] [`<dialog>`](elements/dialog.md)
 - [ ] [`<dir>`](elements/dir.md)
-- [ ] [`<div>`](elements/div.md)
+- [x] [`<div>`](elements/div.md)
 - [ ] [`<dl>`](elements/dl.md)
 - [ ] [`<dt>`](elements/dt.md)
 - [ ] [`<em>`](elements/em.md)
@@ -49,12 +53,12 @@ One file per element in the [MDN HTML elements reference](https://developer.mozi
 - [ ] [`<frame>`](elements/frame.md)
 - [ ] [`<frameset>`](elements/frameset.md)
 - [ ] [`<geolocation>`](elements/geolocation.md)
-- [ ] [`<h1>`](elements/h1.md)
-- [ ] [`<h2>`](elements/h2.md)
-- [ ] [`<h3>`](elements/h3.md)
-- [ ] [`<h4>`](elements/h4.md)
-- [ ] [`<h5>`](elements/h5.md)
-- [ ] [`<h6>`](elements/h6.md)
+- [x] [`<h1>`](elements/h1.md)
+- [x] [`<h2>`](elements/h2.md)
+- [x] [`<h3>`](elements/h3.md)
+- [x] [`<h4>`](elements/h4.md)
+- [x] [`<h5>`](elements/h5.md)
+- [x] [`<h6>`](elements/h6.md)
 - [ ] [`<head>`](elements/head.md)
 - [ ] [`<header>`](elements/header.md)
 - [ ] [`<hgroup>`](elements/hgroup.md)
@@ -66,7 +70,7 @@ One file per element in the [MDN HTML elements reference](https://developer.mozi
 - [ ] [`<input>`](elements/input.md)
 - [ ] [`<ins>`](elements/ins.md)
 - [ ] [`<kbd>`](elements/kbd.md)
-- [ ] [`<label>`](elements/label.md)
+- [x] [`<label>`](elements/label.md)
 - [ ] [`<legend>`](elements/legend.md)
 - [ ] [`<li>`](elements/li.md)
 - [ ] [`<link>`](elements/link.md)
@@ -87,7 +91,7 @@ One file per element in the [MDN HTML elements reference](https://developer.mozi
 - [ ] [`<optgroup>`](elements/optgroup.md)
 - [ ] [`<option>`](elements/option.md)
 - [ ] [`<output>`](elements/output.md)
-- [ ] [`<p>`](elements/p.md)
+- [x] [`<p>`](elements/p.md)
 - [ ] [`<param>`](elements/param.md)
 - [ ] [`<picture>`](elements/picture.md)
 - [ ] [`<plaintext>`](elements/plaintext.md)
@@ -109,7 +113,7 @@ One file per element in the [MDN HTML elements reference](https://developer.mozi
 - [ ] [`<slot>`](elements/slot.md)
 - [ ] [`<small>`](elements/small.md)
 - [ ] [`<source>`](elements/source.md)
-- [ ] [`<span>`](elements/span.md)
+- [x] [`<span>`](elements/span.md)
 - [ ] [`<strike>`](elements/strike.md)
 - [ ] [`<strong>`](elements/strong.md)
 - [ ] [`<style>`](elements/style.md)

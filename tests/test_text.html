@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Element renderer test</title>
+  </head>
+  <body>
+    <!-- div: x/y placement, width/height sizing, parsed hex fill color -->
+    <div x="16" y="16" width="360" height="400" color="#eeeeee">
+      <!-- h1-h6: heading level default sizes, explicit font-size, position, color -->
+      <h1 x="16" y="16" color="#102030">Heading one</h1>
+      <h2 x="16" y="54" color="#203040">Heading two</h2>
+      <h3 x="16" y="88" color="#304050">Heading three</h3>
+      <h4 x="16" y="118" color="#405060">Heading four</h4>
+      <h5 x="16" y="144" color="#506070">Heading five</h5>
+      <h6 x="16" y="168" color="#607080">Heading six</h6>
+
+      <!-- p: position, font size, and text color -->
+      <p x="16" y="198" font-size="16" color="#101010">Paragraph rendered with custom color.</p>
+
+      <!-- span and label: inline text, position, font size, color -->
+      <span x="16" y="226" font-size="14" color="#2050a0">Span text</span>
+      <label x="120" y="226" font-size="14" color="#804020" for="demo">Label text</label>
+
+      <!-- button: position, dimensions, background-color, text size and color -->
+      <button x="16" y="256" width="150" height="38" background-color="#4080c0" font-size="16" color="#ffffff">Button sample</button>
+
+      <!-- a: href must not launch navigation; text still renders with chosen color -->
+      <a x="16" y="312" font-size="16" href="https://example.com">example.com</a>
+
+      <!-- general attributes: these elements should not render -->
+      <p hidden x="16" y="350" color="#ff0000">Hidden text should not appear</p>
+      <span style="display: none" x="16" y="370" color="#ff0000">Display none should not appear</span>
+      <label style="visibility: hidden" x="16" y="390" color="#ff0000">Hidden visibility should not appear</label>
+    </div>
+  </body>
+</html>

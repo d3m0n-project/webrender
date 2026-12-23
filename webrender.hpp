@@ -16,6 +16,12 @@
 #endif
 
 void render_div(Display &display, const shared_ptr<DOMNode> &parent, const ElementNode &element, Rect &target);
+void render_p(Display &display, const shared_ptr<DOMNode> &parent, const ElementNode &element, Rect &target);
+void render_heading(Display &display, const shared_ptr<DOMNode> &parent, const ElementNode &element, Rect &target);
+void render_span(Display &display, const shared_ptr<DOMNode> &parent, const ElementNode &element, Rect &target);
+void render_label(Display &display, const shared_ptr<DOMNode> &parent, const ElementNode &element, Rect &target);
+void render_button(Display &display, const shared_ptr<DOMNode> &parent, const ElementNode &element, Rect &target);
+void render_a(Display &display, const shared_ptr<DOMNode> &parent, const ElementNode &element, Rect &target);
 bool handle_general_attributes(const ElementNode &element);
 
 #ifndef DEBUG

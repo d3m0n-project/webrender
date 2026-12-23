@@ -22,6 +22,18 @@ void WebRender::_render(const shared_ptr<DOMNode> &parent, const shared_ptr<DOMN
 		const char *elem_name = elem->tagName.c_str();
 		if (!strcasecmp(elem_name, "div"))
 			render_div(this->display, parent, *elem, target);
+		else if (!strcasecmp(elem_name, "p"))
+			render_p(this->display, parent, *elem, target);
+		else if (!strncasecmp(elem_name, "h", 1) && elem_name[1] >= '1' && elem_name[1] <= '6' && elem_name[2] == '\0')
+			render_heading(this->display, parent, *elem, target);
+		else if (!strcasecmp(elem_name, "span"))
+			render_span(this->display, parent, *elem, target);
+		else if (!strcasecmp(elem_name, "label"))
+			render_label(this->display, parent, *elem, target);
+		else if (!strcasecmp(elem_name, "button"))
+			render_button(this->display, parent, *elem, target);
+		else if (!strcasecmp(elem_name, "a"))
+			render_a(this->display, parent, *elem, target);
 
 		for (const auto &child : node->children)
 			this->_render(node, child, depth + 1, target);

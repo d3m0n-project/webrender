@@ -1,6 +1,7 @@
 #include "webrender.hpp"
 #include "helpers.hpp"
 #include <algorithm>
+#include <cctype>
 
 static bool has_attribute(const ElementNode &element, const char *name)
 {
@@ -12,13 +13,28 @@ bool handle_general_attributes(const ElementNode &element)
 	// MDN global attributes with display or rendering behavior supported here.
 	if (has_attribute(element, "hidden") || (has_attribute(element, "popover") && element.getAttribute("popover") != "manual"))
 		return false;
+
 	if (has_attribute(element, "style"))
 	{
 		string style = element.getAttribute("style");
 		std::transform(style.begin(), style.end(), style.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
-		if (style.find("display:none") != string::npos || style.find("display: none") != string::npos ||
-			style.find("visibility:hidden") != string::npos || style.find("visibility: hidden") != string::npos)
-			return false;
+		size_t start = 0;
+		while (start < style.size())
+		{
+			size_t end = style.find(';', start);
+			string declaration = style.substr(start, end == string::npos ? string::npos : end - start);
+			size_t colon = declaration.find(':');
+			if (colon != string::npos)
+			{
+				string property = declaration.substr(0, colon), value = declaration.substr(colon + 1);
+				property.erase(std::remove_if(property.begin(), property.end(), [](unsigned char c) { return std::isspace(c); }), property.end());
+				value.erase(std::remove_if(value.begin(), value.end(), [](unsigned char c) { return std::isspace(c); }), value.end());
+				if ((property == "display" && value == "none") || (property == "visibility" && (value == "hidden" || value == "collapse")))
+					return false;
+			}
+			if (end == string::npos) break;
+			start = end + 1;
+		}
 	}
 	return true;
 }
