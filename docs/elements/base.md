@@ -2,7 +2,7 @@
 
 Sets the base URL and default link target for relative URLs.
 
-**Implemented:** [ ]
+**Implemented:** [x]
 
 ## Example
 
@@ -18,6 +18,13 @@ Attributes documented specifically for this element on MDN. General attributes a
 |---|---|---|
 | [ ] | `href` | Base URL for relative URLs. |
 | [ ] | `target` | Default browsing context for links and forms. |
+
+## Implemented head attributes
+
+| Handled | Attribute | Description |
+|---|---|---|
+| [x] | `href` | Stores the base URL. |
+| [x] | `target` | Stores the default navigation target. |
 
 ## MDN
 

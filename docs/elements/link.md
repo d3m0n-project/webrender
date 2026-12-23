@@ -2,7 +2,7 @@
 
 Defines a relationship to an external resource.
 
-**Implemented:** [ ]
+**Implemented:** [x]
 
 ## Example
 
@@ -32,6 +32,13 @@ Attributes documented specifically for this element on MDN. General attributes a
 | [ ] | `rel` | Rel. |
 | [ ] | `sizes` | Sizes. |
 | [ ] | `type` | Element or resource type. |
+
+## Implemented head attributes
+
+| Handled | Attribute | Description |
+|---|---|---|
+| [x] | `href` | Stores the linked resource URL. |
+| [x] | `rel` | Classifies stylesheet links for the website information record. |
 
 ## MDN
 

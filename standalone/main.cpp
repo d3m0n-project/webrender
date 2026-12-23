@@ -34,6 +34,9 @@ int main(int argc, char **argv)
 	WebRender renderer(&canva);
 	if (renderer.load(readFile(file_path).c_str()))
 		return 1;
+
+	DomWindow::WindowInfo w_info = renderer.get_website_information();
+	printf("drawing window: '%s' lang: '%s'\n", w_info.title.c_str(), w_info.language.c_str());
 	renderer.render();
 	while (renderer.process_events())
 		SDL_Delay(16);

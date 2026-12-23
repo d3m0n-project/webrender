@@ -4,6 +4,7 @@
 
 void WebRender::render(void)
 {
+	this->display.set_title(this->window_info.title.c_str());
 	if (this->dom && this->target)
 		this->_render(nullptr, this->dom, 0, *this->target);
 
@@ -19,6 +20,7 @@ void WebRender::_render(const shared_ptr<DOMNode> &parent, const shared_ptr<DOMN
 	{
 		if (!handle_general_attributes(*elem))
 			return;
+
 		const char *elem_name = elem->tagName.c_str();
 		if (!strcasecmp(elem_name, "div"))
 			render_div(this->display, parent, *elem, target);

@@ -2,7 +2,7 @@
 
 Contains CSS rules applied to the document.
 
-**Implemented:** [ ]
+**Implemented:** [x]
 
 ## Example
 

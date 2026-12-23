@@ -2,7 +2,7 @@
 
 Document title shown in browser chrome.
 
-**Implemented:** [ ]
+**Implemented:** [x]
 
 ## Example
 

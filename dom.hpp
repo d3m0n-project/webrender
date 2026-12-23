@@ -26,29 +26,41 @@ class DOMNode : public enable_shared_from_this<DOMNode> {
 public:
 	using AttributeMap = map<string, string>;
 
-	weak_ptr<DOMNode>				parent;
-	vector<DOMNodePtr>				children;
-	string							namespaceURI;
-	DomDocument*					ownerDocument = nullptr;
+	weak_ptr<DOMNode>					parent;
+	vector<DOMNodePtr>					children;
+	string								namespaceURI;
+	DomDocument*						ownerDocument = nullptr;
 
-	virtual							string nodeType() const = 0;
-	virtual							~DOMNode() = default;
+	virtual								string nodeType() const = 0;
+	virtual								~DOMNode() = default;
 
 	// tree operations
-	void							appendChild(const DOMNodePtr& child);
-	void							removeChild(DOMNode* child);
-	void							insertBefore(const DOMNodePtr& newChild, DOMNode* refChild);
-	void							replaceChild(const DOMNodePtr& newChild, DOMNode* oldChild);
+	void								appendChild(const DOMNodePtr& child);
+	void								removeChild(DOMNode* child);
+	void								insertBefore(const DOMNodePtr& newChild, DOMNode* refChild);
+	void								replaceChild(const DOMNodePtr& newChild, DOMNode* oldChild);
 
 	// query helpers
-	virtual DOMNodePtr				getElementById(const string& id) const;
-	virtual vector<DOMNodePtr>		getElementsByTagName(const string& tag) const;
-	virtual vector<DOMNodePtr>		getElementsByClassName(const string& className) const;
+	virtual DOMNodePtr					getElementById(const string& id) const;
+	virtual vector<DOMNodePtr>			getElementsByTagName(const string& tag) const;
+	virtual vector<DOMNodePtr>			getElementsByClassName(const string& className) const;
 };
 
 class DomWindow {
 public:
+	struct WindowInfo {
+		string							title;
+		string							language;
+		string							base_url;
+		string							base_target;
+		map<string, string>				metadata;
+		vector<string>					links;
+		vector<string>					stylesheets;
+		vector<string>					inline_styles;
+		vector<string>					scripts;
+	};
 	unique_ptr<DomDocument>				document;
+	WindowInfo							info;
 	DomWindow();
 	~DomWindow();
 };
@@ -179,7 +191,8 @@ inline void DOMNode::replaceChild(const DOMNodePtr& newChild, DOMNode* oldChild)
 {
 	if (!newChild || !oldChild) return;
 	auto it = find_if(children.begin(), children.end(), [oldChild](const DOMNodePtr& ptr) { return ptr.get() == oldChild; });
-	if (it != children.end()) {
+	if (it != children.end())
+	{
 		newChild->parent = shared_from_this();
 		(*it)->parent.reset();
 		*it = newChild;

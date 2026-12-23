@@ -119,6 +119,7 @@ public:
 	}
 	~Display() { if (pixels) clReleaseMemObject(pixels); if (fill_kernel) clReleaseKernel(fill_kernel); if (program) clReleaseProgram(program); if (queue) clReleaseCommandQueue(queue); if (context) clReleaseContext(context); if (texture) SDL_DestroyTexture(texture); if (renderer) SDL_DestroyRenderer(renderer); if (window) SDL_DestroyWindow(window); SDL_Quit(); }
 	bool process_events() { SDL_Event event; while (SDL_PollEvent(&event)) if (event.type == SDL_QUIT || (event.type == SDL_WINDOWEVENT && event.window.event == SDL_WINDOWEVENT_CLOSE)) return false; return true; }
+	void set_title(const char *title) { if (window) SDL_SetWindowTitle(window, title ? title : "WebRender"); }
 	void put_pixel(int x, int y, uint32_t color) { if (x >= 0 && y >= 0 && x < w && y < h) { device_pixels[static_cast<size_t>(y) * w + x] = color; upload_pixels(); } }
 	uint32_t get_pixel(int x, int y) { if (x < 0 || y < 0 || x >= w || y >= h) return 0; check(clEnqueueReadBuffer(queue, pixels, CL_TRUE, (static_cast<size_t>(y) * w + x) * sizeof(uint32_t), sizeof(uint32_t), &device_pixels[static_cast<size_t>(y) * w + x], 0, nullptr, nullptr), "Could not read OpenCL pixel"); return device_pixels[static_cast<size_t>(y) * w + x]; }
 	void draw_line(int x0, int y0, int x1, int y1, uint32_t color) { int dx = std::abs(x1-x0), sx=x0<x1?1:-1, dy=-std::abs(y1-y0), sy=y0<y1?1:-1, err=dx+dy; for (;;) { put_pixel(x0,y0,color); if (x0==x1 && y0==y1) break; int e2=2*err; if(e2>=dy){err+=dy;x0+=sx;} if(e2<=dx){err+=dx;y0+=sy;} } }

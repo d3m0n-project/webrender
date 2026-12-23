@@ -2,7 +2,7 @@
 
 Provides document metadata.
 
-**Implemented:** [ ]
+**Implemented:** [x]
 
 ## Example
 
@@ -23,6 +23,15 @@ Attributes documented specifically for this element on MDN. General attributes a
 | [ ] | `name` | Name. |
 | [ ] | `referrer` | Referrer policy when using name=referrer. |
 | [ ] | `scheme` | Obsolete metadata value scheme. |
+
+## Implemented head attributes
+
+| Handled | Attribute | Description |
+|---|---|---|
+| [x] | `name` | Stores the metadata key. |
+| [x] | `http-equiv` | Used as metadata key when name is absent. |
+| [x] | `content` | Stores metadata value. |
+| [x] | `charset` | Stores character encoding metadata. |
 
 ## MDN
 

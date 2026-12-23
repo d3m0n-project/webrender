@@ -2,7 +2,7 @@
 
 Contains document metadata.
 
-**Implemented:** [ ]
+**Implemented:** [x]
 
 ## Example
 

@@ -2,7 +2,7 @@
 
 Embeds or references code or data.
 
-**Implemented:** [ ]
+**Implemented:** [x]
 
 ## Example
 
@@ -27,6 +27,12 @@ Attributes documented specifically for this element on MDN. General attributes a
 | [ ] | `speculationrules` | Declares a speculation rules JSON block. |
 | [ ] | `src` | Src. |
 | [ ] | `type` | Element or resource type. |
+
+## Implemented head attributes
+
+| Handled | Attribute | Description |
+|---|---|---|
+| [x] | `src` | Stores the external script URL; inline contents are stored when src is absent. |
 
 ## MDN
 

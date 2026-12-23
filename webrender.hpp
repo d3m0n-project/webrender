@@ -37,6 +37,7 @@ class WebRender
 private:
 	shared_ptr<DOMNode>		dom;
 	Rect					*target;
+	DomWindow::WindowInfo	window_info;
 #ifdef STANDALONE_TEST
 	Display					display;
 #endif
@@ -48,6 +49,7 @@ public:
 
 	int		load(const char *text);
 	void	render(void);
+	const DomWindow::WindowInfo	&get_website_information(void) const { return this->window_info; }
 #ifdef STANDALONE_TEST
 	bool	process_events() { return this->display.process_events(); }
 #endif
