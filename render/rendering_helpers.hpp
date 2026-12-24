@@ -28,9 +28,9 @@ inline ElementSize element_attribute_size(const ElementNode &element, const char
 
 struct ElementBox { int x, y, width, height; };
 
-inline ElementBox element_box(const ElementNode &element, const DOMNode *parent, int viewport_width, int viewport_height, int default_width, int default_height)
+inline ElementBox element_box(const ElementNode &element, const DOMNode *parent, int viewport_width, int viewport_height, int default_width, int default_height, int origin_x = 0, int origin_y = 0)
 {
-	double parent_x = 0, parent_y = 0;
+	double parent_x = origin_x, parent_y = origin_y;
 	double parent_width = viewport_width, parent_height = viewport_height;
 	if (parent)
 	{
@@ -39,8 +39,8 @@ inline ElementBox element_box(const ElementNode &element, const DOMNode *parent,
 		{
 			ElementSize px = element_attribute_size(*p, "x"), py = element_attribute_size(*p, "y");
 			ElementSize pw = element_attribute_size(*p, "width"), ph = element_attribute_size(*p, "height");
-			parent_x = px.valid ? px.resolve(viewport_width, viewport_width, viewport_height) : 0;
-			parent_y = py.valid ? py.resolve(viewport_height, viewport_width, viewport_height) : 0;
+			parent_x = origin_x + (px.valid ? px.resolve(viewport_width, viewport_width, viewport_height) : 0);
+			parent_y = origin_y + (py.valid ? py.resolve(viewport_height, viewport_width, viewport_height) : 0);
 			if (pw.valid) parent_width = pw.resolve(viewport_width, viewport_width, viewport_height);
 			if (ph.valid) parent_height = ph.resolve(viewport_height, viewport_width, viewport_height);
 		}

@@ -22,5 +22,5 @@ inline ElementBox text_element_box(const Display &display, const ElementNode &el
 {
 	int vw = target.width.get() > 0 ? static_cast<int>(target.width.get()) : display.w;
 	int vh = target.height.get() > 0 ? static_cast<int>(target.height.get()) : display.h;
-	return element_box(element, parent, vw, vh, width, height);
+	return element_box(element, parent, vw, vh, width, height, target.location.x, target.location.y);
 }

@@ -27,7 +27,7 @@ class Rect;
 #endif
 
 void	render_div(Display &display, const shared_ptr<DOMNode> &parent, const ElementNode &element, Rect &target);
-void	render_p(Display &display, const shared_ptr<DOMNode> &parent, const ElementNode &element, Rect &target);
+void	render_p(Display &display, const shared_ptr<DOMNode> &parent, const ElementNode &element, Rect &target, int flow_y = -1);
 void	render_heading(Display &display, const shared_ptr<DOMNode> &parent, const ElementNode &element, Rect &target);
 void	render_span(Display &display, const shared_ptr<DOMNode> &parent, const ElementNode &element, Rect &target);
 void	render_label(Display &display, const shared_ptr<DOMNode> &parent, const ElementNode &element, Rect &target);
@@ -55,7 +55,7 @@ private:
 	Display					*display;
 #endif
 
-	void	_render(const shared_ptr<DOMNode> &parent, const shared_ptr<DOMNode> &node, int depth, Rect &target);
+	void	_render(const shared_ptr<DOMNode> &parent, const shared_ptr<DOMNode> &node, int depth, Rect &target, map<const DOMNode *, int> &block_flow_y);
 public:
 	WebRender(Rect *target
 		#ifdef STANDALONE_TEST
