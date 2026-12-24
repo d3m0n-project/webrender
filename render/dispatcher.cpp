@@ -4,11 +4,15 @@
 
 void WebRender::render(void)
 {
+	#ifdef STANDALONE_TEST
 	this->display.set_title(this->window_info.title.c_str());
+	#endif
 	if (this->dom && this->target)
-		this->_render(nullptr, this->dom, 0, *this->target);
+		this->_render(shared_ptr<DOMNode>(), this->dom, 0, *this->target);
 
+	#ifdef STANDALONE_TEST
 	this->display.present();
+	#endif
 }
 
 void WebRender::_render(const shared_ptr<DOMNode> &parent, const shared_ptr<DOMNode> &node, int depth, Rect &target)

@@ -25,6 +25,8 @@ public:
     int value;
 
     Size(): value(0) {}
+
+    int		get(void) { return this->value; }
 };
 
 class Color

@@ -21,8 +21,8 @@ private:
 	cl_program program;
 	cl_kernel fill_kernel;
 	cl_mem pixels;
-	std::vector<uint32_t> host_pixels;
-	std::vector<uint32_t> device_pixels;
+	vector<uint32_t> host_pixels;
+	vector<uint32_t> device_pixels;
 	SDL_Window *window;
 	SDL_Renderer *renderer;
 	SDL_Texture *texture;
@@ -30,7 +30,7 @@ private:
 	static void check(cl_int status, const char *what)
 	{
 		if (status != CL_SUCCESS)
-			throw std::runtime_error(std::string(what) + " (OpenCL error " + std::to_string(status) + ")");
+			throw runtime_error(string(what) + " (OpenCL error " + to_string(status) + ")");
 	}
 
 	void fill(int x, int y, int width, int height, uint32_t color, bool rounded, int radius)
@@ -84,16 +84,16 @@ public:
 	Display(int width = 320, int height = 448) : context(nullptr), queue(nullptr), program(nullptr), fill_kernel(nullptr), pixels(nullptr), window(nullptr), renderer(nullptr), texture(nullptr), w(width), h(height)
 	{
 		if (w <= 0 || h <= 0)
-			throw std::invalid_argument("Display dimensions must be positive");
+			throw invalid_argument("Display dimensions must be positive");
 		if (SDL_Init(SDL_INIT_VIDEO) != 0)
-			throw std::runtime_error(std::string("Could not initialize SDL: ") + SDL_GetError());
+			throw runtime_error(string("Could not initialize SDL: ") + SDL_GetError());
 		window = SDL_CreateWindow("WebRender", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, w, h, SDL_WINDOW_SHOWN);
-		if (!window) throw std::runtime_error(std::string("Could not create window: ") + SDL_GetError());
+		if (!window) throw runtime_error(string("Could not create window: ") + SDL_GetError());
 		renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
 		if (!renderer) renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_SOFTWARE);
-		if (!renderer) throw std::runtime_error(std::string("Could not create renderer: ") + SDL_GetError());
+		if (!renderer) throw runtime_error(string("Could not create renderer: ") + SDL_GetError());
 		texture = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_STREAMING, w, h);
-		if (!texture) throw std::runtime_error(std::string("Could not create texture: ") + SDL_GetError());
+		if (!texture) throw runtime_error(string("Could not create texture: ") + SDL_GetError());
 		cl_platform_id platform;
 		cl_device_id device;
 		cl_uint count = 0;
@@ -109,7 +109,7 @@ public:
 		program = clCreateProgramWithSource(context, 1, &source, nullptr, &status);
 		check(status, "Could not create OpenCL program");
 		status = clBuildProgram(program, 1, &device, nullptr, nullptr, nullptr);
-		if (status != CL_SUCCESS) throw std::runtime_error("Could not build OpenCL shape kernel");
+		if (status != CL_SUCCESS) throw runtime_error("Could not build OpenCL shape kernel");
 		fill_kernel = clCreateKernel(program, "fill", &status);
 		check(status, "Could not create OpenCL shape kernel");
 		host_pixels.resize(static_cast<size_t>(w) * h);
@@ -122,14 +122,14 @@ public:
 	void set_title(const char *title) { if (window) SDL_SetWindowTitle(window, title ? title : "WebRender"); }
 	void put_pixel(int x, int y, uint32_t color) { if (x >= 0 && y >= 0 && x < w && y < h) { device_pixels[static_cast<size_t>(y) * w + x] = color; upload_pixels(); } }
 	uint32_t get_pixel(int x, int y) { if (x < 0 || y < 0 || x >= w || y >= h) return 0; check(clEnqueueReadBuffer(queue, pixels, CL_TRUE, (static_cast<size_t>(y) * w + x) * sizeof(uint32_t), sizeof(uint32_t), &device_pixels[static_cast<size_t>(y) * w + x], 0, nullptr, nullptr), "Could not read OpenCL pixel"); return device_pixels[static_cast<size_t>(y) * w + x]; }
-	void draw_line(int x0, int y0, int x1, int y1, uint32_t color) { int dx = std::abs(x1-x0), sx=x0<x1?1:-1, dy=-std::abs(y1-y0), sy=y0<y1?1:-1, err=dx+dy; for (;;) { put_pixel(x0,y0,color); if (x0==x1 && y0==y1) break; int e2=2*err; if(e2>=dy){err+=dy;x0+=sx;} if(e2<=dx){err+=dx;y0+=sy;} } }
+	void draw_line(int x0, int y0, int x1, int y1, uint32_t color) { int dx = abs(x1-x0), sx=x0<x1?1:-1, dy=-abs(y1-y0), sy=y0<y1?1:-1, err=dx+dy; for (;;) { put_pixel(x0,y0,color); if (x0==x1 && y0==y1) break; int e2=2*err; if(e2>=dy){err+=dy;x0+=sx;} if(e2<=dx){err+=dx;y0+=sy;} } }
 	void draw_hline(int x, int y, int width, uint32_t color) { draw_rect(x,y,width,1,color); }
 	void draw_rect(int x, int y, int width, int height, uint32_t color) { fill(x, y, width, height, color, false, 0); }
 	void draw_rounded_rect(int x, int y, int width, int height, int radius, uint32_t color) { fill(x, y, width, height, color, true, radius < 0 ? 0 : radius); }
 	void draw_ellipse(int cx, int cy, int rx, int ry, uint32_t color, int filled) { if(rx<=0||ry<=0)return; for(int y=-ry;y<=ry;++y) for(int x=-rx;x<=rx;++x) { long long lhs=static_cast<long long>(x)*x*ry*ry+static_cast<long long>(y)*y*rx*rx, rhs=static_cast<long long>(rx)*rx*ry*ry; if((filled&&lhs<=rhs)||(!filled&&lhs<=rhs&&lhs+static_cast<long long>(rx)*ry*2>=rhs))put_pixel(cx+x,cy+y,color); } }
-	int text_width(int font_size, const char *text, void *font = nullptr) { (void)font; if(!text)return 0; int scale=std::max(1,font_size/8), line=0, widest=0; for(const char *p=text;*p;++p){if(*p=='\n'){widest=std::max(widest,line);line=0;}else line+=6*scale;} return std::max(widest,line); }
-	void draw_text_at(int x, int y, int font_size, const char *text, uint32_t color, void *font = nullptr) { (void)font; if(!text)return; int scale=std::max(1,font_size/8), origin_x=x; for(const char *p=text;*p;++p){if(*p=='\n'){x=origin_x;y+=9*scale;continue;} const uint8_t *rows=glyph(*p); for(int row=0;row<7;++row) for(int col=0;col<5;++col) if(rows[row]&(1u<<(4-col))) for(int yy=0;yy<scale;++yy)for(int xx=0;xx<scale;++xx){int px=x+col*scale+xx,py=y+row*scale+yy;if(px>=0&&py>=0&&px<w&&py<h)device_pixels[static_cast<size_t>(py)*w+px]=color;} x+=6*scale;} upload_pixels(); }
-	void draw_text(int x, int y, int width, int height, const char *text, uint32_t color, void *font = nullptr) { (void)height; draw_text_at(x,y,std::min(16,std::max(8,width/8)),text,color,font); }
+	int text_width(int font_size, const char *text, void *font = nullptr) { (void)font; if(!text)return 0; int scale=max(1,font_size/8), line=0, widest=0; for(const char *p=text;*p;++p){if(*p=='\n'){widest=max(widest,line);line=0;}else line+=6*scale;} return max(widest,line); }
+	void draw_text_at(int x, int y, int font_size, const char *text, uint32_t color, void *font = nullptr) { (void)font; if(!text)return; int scale=max(1,font_size/8), origin_x=x; for(const char *p=text;*p;++p){if(*p=='\n'){x=origin_x;y+=9*scale;continue;} const uint8_t *rows=glyph(*p); for(int row=0;row<7;++row) for(int col=0;col<5;++col) if(rows[row]&(1u<<(4-col))) for(int yy=0;yy<scale;++yy)for(int xx=0;xx<scale;++xx){int px=x+col*scale+xx,py=y+row*scale+yy;if(px>=0&&py>=0&&px<w&&py<h)device_pixels[static_cast<size_t>(py)*w+px]=color;} x+=6*scale;} upload_pixels(); }
+	void draw_text(int x, int y, int width, int height, const char *text, uint32_t color, void *font = nullptr) { (void)height; draw_text_at(x,y,min(16,max(8,width/8)),text,color,font); }
 	void present() { check(clEnqueueReadBuffer(queue, pixels, CL_TRUE, 0, host_pixels.size() * sizeof(uint32_t), host_pixels.data(), 0, nullptr, nullptr), "Could not read OpenCL framebuffer"); SDL_UpdateTexture(texture, nullptr, host_pixels.data(), w * static_cast<int>(sizeof(uint32_t))); SDL_RenderClear(renderer); SDL_RenderCopy(renderer, texture, nullptr, nullptr); SDL_RenderPresent(renderer); }
 	const uint32_t *framebuffer() const { return host_pixels.data(); }
 };

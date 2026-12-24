@@ -3,19 +3,22 @@
 #include "dom.hpp"
 #include "types/size.hpp"
 #include "types/color.hpp"
-#include <algorithm>
-#include <cctype>
 
 #ifdef STANDALONE_TEST
-#include <cstdlib>
+	#include <cstdlib>
+	#include <algorithm>
+	#include <cctype>
+	using namespace std;
 #else
-#include "stdlib.h"
+	#include "stdlib.h"
+	#include "types.h"
+	#include "algorithm.h"
 #endif
 
 inline int element_attribute_int(const ElementNode &element, const char *name, int fallback)
 {
 	const string value = element.getAttribute(name);
-	return value.empty() ? fallback : std::atoi(value.c_str());
+	return value.empty() ? fallback : atoi(value.c_str());
 }
 
 inline ElementSize element_attribute_size(const ElementNode &element, const char *name)

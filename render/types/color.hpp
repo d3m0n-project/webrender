@@ -1,7 +1,12 @@
 #pragma once
 
-#include <cstdint>
-#include <string>
+#ifdef STANDALONE_TEST
+	#include <cstdint>
+	#include <string>
+#else
+	#include "string.hpp"
+	#include "types.h"
+#endif
 
 struct ElementColor
 {
@@ -10,13 +15,13 @@ struct ElementColor
 	ElementColor(uint32_t value = 0, bool is_valid = false) : argb(value), valid(is_valid) {}
 };
 
-inline ElementColor parse_element_color(std::string value)
+inline ElementColor parse_element_color(string value)
 {
 	if (value.empty()) return ElementColor();
 	if (value[0] == '#') value.erase(0, 1);
 	if (value.size() == 3)
 	{
-		std::string expanded;
+		string expanded;
 		for (char c : value) { expanded += c; expanded += c; }
 		value = expanded;
 	}

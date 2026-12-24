@@ -1,18 +1,18 @@
 #pragma once
 
 #include "dom.hpp"
-#ifdef STANDALONE_TEST
-#include "standalone/display.hpp"
-#endif
-#include <memory>
+
 
 #ifdef STANDALONE_TEST
-    #include <string>
-    #include "standalone/dependencies.hpp"
-    using namespace std;
+	#include "standalone/display.hpp"
+	#include <memory>
+	#include <string>
+	#include "standalone/dependencies.hpp"
+	using namespace std;
 #else
-    #include "string.hpp"
-    #include "app.hpp"
+	#include "string.hpp"
+	#include "app.hpp"
+#	define WEBRENDER_SDK 1
 #endif
 
 void render_div(Display &display, const shared_ptr<DOMNode> &parent, const ElementNode &element, Rect &target);
@@ -38,7 +38,7 @@ private:
 	shared_ptr<DOMNode>		dom;
 	Rect					*target;
 	DomWindow::WindowInfo	window_info;
-#ifdef STANDALONE_TEST
+	#if defined(STANDALONE_TEST) || defined(WEBRENDER_SDK)
 	Display					display;
 #endif
 

@@ -9,7 +9,7 @@
 
 #define ERR(n)  {fprintf(stderr, "\033[31mERROR\033[0m: %s\n", n); return 1;}
 
-string readFile(const std::string& path)
+string readFile(const string& path)
 {
 	ifstream file(path);
 	if (!file.is_open())

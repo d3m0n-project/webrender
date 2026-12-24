@@ -4,6 +4,7 @@
 #ifdef STANDALONE_TEST
 	#include <algorithm>
 	#include <cctype>
+	using namespace std;
 #else
 	#include "runtime/functional.hpp"
 	#include "types.h"
@@ -23,7 +24,7 @@ bool handle_general_attributes(const ElementNode &element)
 	if (has_attribute(element, "style"))
 	{
 		string style = element.getAttribute("style");
-		std::transform(style.begin(), style.end(), style.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+		transform(style.begin(), style.end(), style.begin(), [](unsigned char c) { return static_cast<char>(tolower(c)); });
 		size_t start = 0;
 		while (start < style.size())
 		{
@@ -33,8 +34,8 @@ bool handle_general_attributes(const ElementNode &element)
 			if (colon != string::npos)
 			{
 				string property = declaration.substr(0, colon), value = declaration.substr(colon + 1);
-				property.erase(std::remove_if(property.begin(), property.end(), [](unsigned char c) { return std::isspace(c); }), property.end());
-				value.erase(std::remove_if(value.begin(), value.end(), [](unsigned char c) { return std::isspace(c); }), value.end());
+				property.erase(remove_if(property.begin(), property.end(), [](unsigned char c) { return isspace(c); }), property.end());
+				value.erase(remove_if(value.begin(), value.end(), [](unsigned char c) { return isspace(c); }), value.end());
 				if ((property == "display" && value == "none") || (property == "visibility" && (value == "hidden" || value == "collapse")))
 					return false;
 			}

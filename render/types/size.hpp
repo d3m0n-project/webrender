@@ -1,10 +1,18 @@
 #pragma once
 
-#include <cmath>
-#include <cstdlib>
-#include <algorithm>
-#include <cctype>
-#include <string>
+#ifdef STANDALONE_TEST
+	#include <cmath>
+	#include <cstdlib>
+	#include <algorithm>
+	#include <cctype>
+	#include <string>
+#else
+	#include "math.h"
+	#include "stdlib.h"
+	#include "algorithm.h"
+	#include "types.h"
+	#include "string.hpp"
+#endif
 
 enum class ElementSizeUnit { Pixels, Percent, ViewportWidth, ViewportHeight, Invalid };
 
@@ -27,22 +35,22 @@ struct ElementSize
 	}
 };
 
-inline ElementSize parse_element_size(const std::string &input)
+inline ElementSize parse_element_size(const string &input)
 {
 	char *end = nullptr;
-	std::string normalized = input;
-	while (!normalized.empty() && std::isspace(static_cast<unsigned char>(normalized.front())))
-		normalized.erase(normalized.begin());
+	string normalized = input;
+	while (!normalized.empty() && isspace(static_cast<unsigned char>(normalized.front())))
+		 normalized.erase(0);
 
-	while (!normalized.empty() && std::isspace(static_cast<unsigned char>(normalized.back())))
+	while (!normalized.empty() && isspace(static_cast<unsigned char>(normalized.back())))
 		normalized.pop_back();
 
-	std::transform(normalized.begin(), normalized.end(), normalized.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
-	double amount = std::strtod(normalized.c_str(), &end);
-	if (end == normalized.c_str() || !std::isfinite(amount))
+	transform(normalized.begin(), normalized.end(), normalized.begin(), [](unsigned char c) { return static_cast<char>(tolower(c)); });
+	double amount = strtod(normalized.c_str(), &end);
+	if (end == normalized.c_str() || !isfinite(amount))
 		return ElementSize();
 
-	std::string suffix(end);
+	string suffix(end);
 	if (suffix.empty() || suffix == "px")		return ElementSize(amount, ElementSizeUnit::Pixels, true);
 	if (suffix == "%")							return ElementSize(amount, ElementSizeUnit::Percent, true);
 	if (suffix == "vw")							return ElementSize(amount, ElementSizeUnit::ViewportWidth, true);

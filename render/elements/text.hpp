@@ -20,7 +20,7 @@ inline uint32_t element_text_color(const ElementNode &element)
 
 inline ElementBox text_element_box(const Display &display, const ElementNode &element, const DOMNode *parent, Rect &target, int width = 300, int height = 32)
 {
-	int vw = target.width.value > 0 ? target.width.value : display.w;
-	int vh = target.height.value > 0 ? target.height.value : display.h;
+	int vw = target.width.get() > 0 ? static_cast<int>(target.width.get()) : display.w;
+	int vh = target.height.get() > 0 ? static_cast<int>(target.height.get()) : display.h;
 	return element_box(element, parent, vw, vh, width, height);
 }

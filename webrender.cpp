@@ -1,13 +1,17 @@
 #include "webrender.hpp"
+#ifdef STANDALONE_TEST
 #include <strings.h>
+#else
+#include "stdlib.h"
+#endif
 
 static string node_text(const DOMNode &node)
 {
 	string result;
 	for (const auto &child : node.children)
 	{
-		if (auto text = dynamic_pointer_cast<TextNode>(child)) result += text->text;
-		else result += node_text(*child);
+		if (auto text = dynamic_pointer_cast<TextNode>(child))		result += text->text;
+		else														result += node_text(*child);
 	}
 	return result;
 }
