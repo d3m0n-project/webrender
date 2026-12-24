@@ -1,6 +1,6 @@
 #include "stdlib.h"
 #include "webrender.hpp"
-#include "helpers.hpp"
+#include "rendering_helpers.hpp"
 
 void WebRender::render(void)
 {

@@ -11,8 +11,19 @@
 	using namespace std;
 #else
 	#include "string.hpp"
-	#include "app.hpp"
+	#include "types.h"
+#	include "app/graphics.hpp"
+#	include "runtime/functional.hpp"
+#	include "app/size.hpp"
+#	include "app/point.hpp"
+#	include "app/color.hpp"
 #	define WEBRENDER_SDK 1
+#	include "dom.hpp"
+#endif
+
+class Rect;
+#ifndef STANDALONE_TEST
+#include "app/controls/Rect.hpp"
 #endif
 
 void render_div(Display &display, const shared_ptr<DOMNode> &parent, const ElementNode &element, Rect &target);
@@ -46,6 +57,7 @@ private:
 public:
 	WebRender(Rect *target);
 	~WebRender();
+	void set_target(Rect *value) { target = value; }
 
 	int		load(const char *text);
 	void	render(void);

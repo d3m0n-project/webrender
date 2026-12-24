@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../helpers.hpp"
+#include "../rendering_helpers.hpp"
 
 inline string element_text_content(const DOMNode &node)
 {

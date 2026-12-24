@@ -1,5 +1,5 @@
 #include "webrender.hpp"
-#include "helpers.hpp"
+#include "rendering_helpers.hpp"
 
 #ifdef STANDALONE_TEST
 	#include <algorithm>

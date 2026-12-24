@@ -1,5 +1,5 @@
 #include "webrender.hpp"
-#include "../helpers.hpp"
+#include "../rendering_helpers.hpp"
 
 void render_div(Display &display, const shared_ptr<DOMNode> &parent, const ElementNode &element, Rect &target)
 {
