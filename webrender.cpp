@@ -59,10 +59,19 @@ static void collect_head_info(const shared_ptr<DOMNode> &node, DomWindow::Window
 	#include "standalone/dependencies.hpp"
 #endif
 
-WebRender::WebRender(Rect *target)
+WebRender::WebRender(Rect *target
+	#ifdef STANDALONE_TEST
+		
+	#else
+		, Display *display
+	#endif
+	)
 {
 	this->dom = make_shared<DomDocument>();
 	this->target = target;
+	#ifndef STANDALONE_TEST
+	this->display = display;
+	#endif
 	printf("Initialized WebRender\n");
 }
 

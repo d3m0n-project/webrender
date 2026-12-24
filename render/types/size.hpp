@@ -46,7 +46,7 @@ inline ElementSize parse_element_size(const string &input)
 		normalized.pop_back();
 
 	transform(normalized.begin(), normalized.end(), normalized.begin(), [](unsigned char c) { return static_cast<char>(tolower(c)); });
-	double amount = strtod(normalized.c_str(), &end);
+	double amount = strtof(normalized.c_str(), &end);
 	if (end == normalized.c_str() || !isfinite(amount))
 		return ElementSize();
 
